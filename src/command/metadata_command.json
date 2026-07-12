@@ -1,0 +1,8 @@
+{"help":{"description":"display help information","arguments":"None"},
+"quit":{"description":"quit the system","arguments":"None"},
+"exit":{"description":"exit the system","arguments":"None"},
+"resume":{"description":"resume the session","arguments":{"argument_1":"session_uuid"}},
+"clear":{"description":"close the session and start a new one","arguments":"None"},
+"model":{"description":"choose a model","arguments":{"argument_1":"name_model"}},
+"usage":{"description":"display usage information","arguments":"None"}
+}
