@@ -1,25 +1,32 @@
 import json
 import os
+import datetime
+from src.tools.time_handle import Time_handle
+from src.cls.menus import Menus
+from src.cls.load_session import Load_session
 
 class Resume:
     #会话存储路径
     PATH_SESSIONS = json.load(open("./env/env.json", "r", encoding="utf-8")).get("path_sessions")
 
     @staticmethod
-    def resume_session(name_of_session):
-        path_sessions = os.path.listdir(Resume.PATH_SESSIONS)
-        if name_of_session in path_sessions:
-            print(f"Resuming session: {name_of_session}")
-            #读取最后一份会话记录
-            log_last = os.path.listdir(os.path.join(Resume.PATH_SESSIONS, name_of_session, "log"))[-1]
-            with open(log_last, 'r', encoding='utf-8') as log_file:
-                for line in log_file:
-                    #如果不是system消息，则恢复对应记录
-                    if line[:6] != "SYSTEM":
-                        if line[:5] == "INPUT":
-                            #如果为input，则使得输出底色为白色
-                            print("\033[7" + line.split("|")[2])
-                        else:
-                            print(line.split("|")[2])
+    def resume_session():
+        #该方法给用户展示会话历史并进行选择
+        json_metadata_sessions = json.load(open(os.path.join(Resume.PATH_SESSIONS,"metadata_sessions"),"r",encoding="utf-8"))
+        json_metadata_sessions.sort(key=lambda x:x.value()["time_of_session"],reversed=True)
+        time_now = Time_handle.get_current_time()
+        list_sessions = []
+        for json_metadata_session in json_metadata_sessions.values():
+            delta_time = Time_handle.get_diff_formatted_time(json_metadata_session["time_of_session"],time_now)
+            session = f"{json_metadata_session["outline"]}\n{delta_time}"
+            list_sessions += [session]
+        menus = Menus(list_sessions)
+        name_session = menus.display()
+        if name_session is None:
+            return
         else:
-            print(f"Session '{name_of_session}' does not exist.")
+            name_session = name_session.split("\n")[0]
+            Load_session(name_session)
+        
+
+

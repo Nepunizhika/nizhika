@@ -1,4 +1,4 @@
-# metadata_command.json的数据结构
+# metadata_commands.json的数据结构
 作为保存各个会话关键数据的结构，应具有如下键值对关系：
 {name_of_command:
 {description:something the command will do,

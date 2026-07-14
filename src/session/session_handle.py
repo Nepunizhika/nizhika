@@ -2,7 +2,7 @@ import json
 import os
 import uuid
 import shutil
-from src.tools.time_get import Time_get
+from tools.time_handle import Time_handle
 
 class Session_Handle:
     def __init__(self):
@@ -26,7 +26,7 @@ class Session_Handle:
 
     #用于创建单条会话记录
     def create_record(self,type_of_record, content_of_record):
-        time_now = Time_get()
+        time_now = Time_handle()
         record_session = f"{type_of_record}|{time_now}|{content_of_record}"
         return record_session
 

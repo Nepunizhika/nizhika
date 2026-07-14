@@ -13,9 +13,6 @@ for variable in variables_running.keys():
 variables_running["model_name"] = env_data["model_base"]
 json.dump(variables_running,open('./variables_running.json', 'w', encoding='utf-8'))
 
-
-
-
 #等待输入
 while(True):
     text_input = input("")
