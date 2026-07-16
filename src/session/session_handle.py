@@ -99,13 +99,6 @@ class Session_Handle:
             tokens_record = Deepseek_tokenizer.get_tokens(record["content"])
             record_context = record.copy()
 
-            # #判断是否存在context文件，如果不存在则创建一个新的context文件
-            # if not list_contexts:
-            #     context_path = os.path.join(self.PATH_SESSION, session_name, "context", "context_session_0.json")
-            #     cache_path = os.path.join(self.PATH_SESSION, session_name, "context", "cache_context.json")
-            #     open(context_path,"w",encoding="utf-8")
-            #     open(cache_path,"w",encoding="utf-8")
-            # else:
             list_contexts.remove("cache_context.json")
             context_path = os.path.join(self.PATH_SESSION, session_name, "context", list_contexts[-1])
             #判断当前context文件是否超过上限
@@ -227,7 +220,7 @@ class Session_Handle:
         self.add_record_to_session(session_name,self.create_record_session(type_of_text,text))
 
 
-    def add_text_to_context(self,session_name,,type_of_text,text):
+    def add_text_to_context(self,session_name,type_of_text,text):
         self.add_record_to_session(session_name,self.create_record_session(type_of_text,text))
     
 
