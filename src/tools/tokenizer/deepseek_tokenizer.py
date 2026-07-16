@@ -3,7 +3,7 @@
 import transformers
 
 class Deepseek_tokenizer:
-    CHAT_TOKENIZER_DIR = "./src/tools/tokenizer"
+    CHAT_TOKENIZER_DIR = r".\src\tools\tokenizer"
 
     @staticmethod
     def get_tokens(input):

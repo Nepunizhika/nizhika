@@ -1,9 +1,12 @@
 import requests
-
+import json
 class Usage:
-    json_env = open("./env/env.json", "r", encoding="utf-8")
+    json_env = json.load(open(r".\env\env.json", "r", encoding="utf-8"))
     URL_USAGE = json_env["url_usage"]
-    TOKEN = json_env["token"]
+
+    # TOKEN = json_env["token"]
+    TOKEN = json.load(open(r".\TOKEN.json", "r", encoding="utf-8"))
+    TOKEN = TOKEN["token"]
 
     @staticmethod
     def usage_query():

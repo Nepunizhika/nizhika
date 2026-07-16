@@ -32,7 +32,7 @@ class Menus:
                 self.window.clear()
                 return None
             elif(key == KEY_ENTER or key == KEY_ENTER_ALIAS):
-                return self.list_choices.get(idx)
+                return idx
             #判断输入是否为方向键
             if key != KEY_FEATURE_DIRECTION:
                 continue

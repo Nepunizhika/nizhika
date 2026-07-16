@@ -2,8 +2,8 @@ import json
 
 class Help:
     @staticmethod
-    def display_help(self):
-        json_metadata_command = json.load(open("./src/command/metadata_command.json", "r", encoding="utf-8"))
+    def display_help():
+        json_metadata_command = json.load(open(r".\src\command\metadata_command.json", "r", encoding="utf-8"))
 
         for command, metadata in json_metadata_command.items():
             description = metadata.get("description", "")

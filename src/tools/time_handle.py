@@ -5,7 +5,7 @@ class Time_handle():
     def get_current_time():
         return datetime.now().isoformat(timespec="seconds")
     
-
+    @staticmethod
     def get_diff_formatted_time(time_prev,time_latter):
         datetime_prev = datetime.strptime(time_prev,"%Y-%m-%dT%H:%M:%S")
         datetime_latter = datetime.strptime(time_latter,"%Y-%m-%dT%H:%M:%S")
