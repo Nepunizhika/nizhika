@@ -1,4 +1,5 @@
 import anthropic
+import json
 
 client = anthropic.Anthropic()
 response = client.messages.create(
@@ -18,3 +19,39 @@ response = client.messages.create(
 print(response.content)
 for a in response.content:
     print(a)
+
+json_test = json.loads(getattr(response.content[-1],response.content[-1].type))
+print(json_test["tools_websearch"])
+
+if json_test["tools_websearch"]:
+    response = client.messages.create(
+        model="deepseek-v4-pro",
+        max_tokens=1024,
+        system='''你是一位精通各种编程语言的编程专家，
+        能为用户提供高质量的编程问题解答和代码示例。
+        请根据用户的需求，提供详细的解释和可运行的代码示例，
+        确保代码清晰、易于理解，并遵循最佳实践。
+        无论是调试、优化还是实现新功能，
+        都能为用户提供专业的建议和解决方案。'''+json_test["prompt"],
+        messages=[{"role": "user", "content": "请帮我搜索今天广州的天气"}],
+        tools=[{"type": "web_search_20260209", "name": "web_search"}]
+    )
+    print(response.content)
+    for a in response.content:
+        print(a)
+else:
+    response = client.messages.create(
+        model="deepseek-v4-pro",
+        max_tokens=1024,
+        system='''你是一位精通各种编程语言的编程专家，
+        能为用户提供高质量的编程问题解答和代码示例。
+        请根据用户的需求，提供详细的解释和可运行的代码示例，
+        确保代码清晰、易于理解，并遵循最佳实践。
+        无论是调试、优化还是实现新功能，
+        都能为用户提供专业的建议和解决方案。'''+json_test["prompt"],
+        messages=[{"role": "user", "content": "请帮我搜索今天广州的天气"}]
+        
+    )
+    print(response.content)
+    for a in response.content:
+        print(a)

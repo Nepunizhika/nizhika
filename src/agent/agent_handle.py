@@ -1,8 +1,8 @@
 from src.api.connection_model import Connection_model 
 import json
 
-
-class Agent_selector:
+class Agent_handle:
     @staticmethod
-    def send_message(messages):
-        return Connection_model.send_message(messages,prompt=PROMPT)
+    def agent_generate(messages,prompt,tools_websearch):
+        api = Connection_model()
+        return api.send_message(messages,prompt,tools_websearch)

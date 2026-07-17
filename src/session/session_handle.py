@@ -221,7 +221,7 @@ class Session_Handle:
 
 
     def add_text_to_context(self,session_name,type_of_text,text):
-        self.add_record_to_session(session_name,self.create_record_session(type_of_text,text))
+        self.add_record_to_context(session_name,self.create_record_context(type_of_text,text))
     
 
     #用于构建发送给api的message

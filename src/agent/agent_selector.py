@@ -10,4 +10,6 @@ with open(r"configuration\prompt_selector.json", "r", encoding="utf-8") as f:
 class Agent_selector:
     @staticmethod
     def send_message(messages):
-        return Connection_model.send_message(messages,prompt=PROMPT)
+        api = Connection_model()
+
+        return api.send_message(messages,prompt=PROMPT)
