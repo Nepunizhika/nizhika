@@ -8,9 +8,26 @@ from src.command.usage.usage import Usage
 #定义常量
 CODE_NOT_COMMAND = 400
 
+LIST_COMMANDS = ["help","exit","quit","model","resume","usage"]
+
 class Command_handle:
     @staticmethod
     def command_resolve(command):
+        if command[0] != "/":
+            return False
+        command = command[1:]
+        if command not in LIST_COMMANDS:
+            match_command = command.split(" ")[0]
+            if match_command not in LIST_COMMANDS:
+                return False
+        else:
+            return True
+
+
+    @staticmethod
+    def command_execute(command):
+        command = command[1:]
+        command = command.split(" ")[0]
         match command:
             case "help":
                 Help.display_help()
