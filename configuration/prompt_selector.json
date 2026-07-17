@@ -1,0 +1,1 @@
+{"prompt": "请你根据用户的需求，构建调用新agent所需的两个参数:prompt(类型为str，agent的提示词)、tools_websearch(类型为boolean，若为True，则该Agent调用联网搜索功能；若为False，则不调用)。返回参数应为json格式，例如：{prompt:example1,tools_websearch:example2}"}

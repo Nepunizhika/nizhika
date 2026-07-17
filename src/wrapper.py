@@ -24,39 +24,43 @@ messages = []
 handle_session = Session_Handle()
 api = Connection_model()
 
+
 #加载开场
 Opening.display()
+#循环对话
 while(True):
     try:
         input_user = input("\033[7m>")
-        
         print("\033[0m",end="")
         #检测command
-        if input_user[0] == "/":
-            match_command = re.match(PATTERN_COMMAND,input_user)
-            if match_command is None:
-                match_command = input_user[1:]
-            else:
-                match_command = input_user[1:].split(" ")[0]
-            result = Command_handle.command_resolve(match_command)
+        if Command_handle.command_resolve(input_user):
+            result = Command_handle.command_execute(input_user)
             if result is not None and result != CODE_NOT_COMMAND:
                 #说明此时为resume命令
                 if window_session is not None:
                     window_session.clear()
                 window_session = result
                 continue
-
         if window_session is None:
             #创建新对话
             session_name = handle_session.create_session(input_user)
             window_session = Window()
 
+        #调用模型
         handle_session.add_text_to_session(session_name,"Input",input_user)
         messages = handle_session.create_messages(session_name,input_user)
+
+
+
         response = api.send_message(messages)
+
+
+
+        #输出response
         for res in response:
             window_session.addstr(res,0)
             handle_session.add_text_to_context(session_name,"assistant",res)
             handle_session.add_text_to_session(session_name,"Output",res)
     except:
+        handle_session.add_text_to_session(session_name,"System","The loop of conversation restart")
         continue
