@@ -29,6 +29,7 @@ Opening.display()
 while(True):
     try:
         input_user = input("\033[7m>")
+        
         print("\033[0m",end="")
         #检测command
         if input_user[0] == "/":
